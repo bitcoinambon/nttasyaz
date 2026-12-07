@@ -8,6 +8,8 @@ import {
   CarouselIcon,
   ChevronDownIcon,
 } from "./icons.jsx";
+import { PostViewer, StoryViewer } from "./viewers.jsx";
+import { highlightMedia } from "./highlightMedia.js";
 
 const profile = {
   username: "nttasyaz",
@@ -31,12 +33,28 @@ const highlights = [
   { src: "/assets/highlight-3.jpg", label: "highlight 3" },
 ];
 
+const postDates = [
+  "November 6, 2026",
+  "October 10, 2026",
+  "September 19, 2026",
+  "September 7, 2026",
+  "August 24, 2026",
+  "July 31, 2026",
+  "July 23, 2026",
+  "July 13, 2026",
+  "June 26, 2026",
+  "May 15, 2026",
+  "May 10, 2026",
+  "April 19, 2026",
+];
+
 const posts = Array.from({ length: 12 }, (_, i) => {
   const n = String(i + 1).padStart(2, "0");
   return {
     id: n,
     src: `/assets/post-${n}.jpg`,
     alt: `Photo by ${profile.displayName} (@${profile.username}) on Instagram`,
+    date: postDates[i],
     carousel: i > 0,
   };
 });
@@ -73,7 +91,7 @@ function TopNav() {
   );
 }
 
-function ProfileHeader() {
+function ProfileHeader({ onHighlight }) {
   return (
     <header className="profile-header">
       <section className="profile-info">
@@ -120,13 +138,19 @@ function ProfileHeader() {
       </section>
 
       <section className="highlights" aria-label="Story highlights">
-        {highlights.map((h) => (
-          <div className="highlight" key={h.label}>
-            <div className="highlight-ring">
+        {highlights.map((h, i) => (
+          <button
+            type="button"
+            className="highlight"
+            key={h.label}
+            aria-label={`Buka highlight ${i + 1} (${highlightMedia[i + 1].length} foto)`}
+            onClick={() => onHighlight(i + 1)}
+          >
+            <span className="highlight-ring">
               <img src={h.src} alt={`${profile.username}'s highlight story picture`} />
-            </div>
-            <div className="highlight-label">&lrm;</div>
-          </div>
+            </span>
+            <span className="highlight-label">&lrm;</span>
+          </button>
         ))}
       </section>
     </header>
@@ -158,17 +182,20 @@ function Tabs({ active, onChange }) {
   );
 }
 
-function PostGrid() {
+function PostGrid({ onOpen }) {
   return (
     <div className="grid-wrap">
       <div className="grid">
-        {posts.map((post) => (
+        {posts.map((post, i) => (
           <a
             className="cell"
             key={post.id}
             href="#"
-            aria-label={post.alt}
-            onClick={(e) => e.preventDefault()}
+            aria-label={`Buka ${post.alt}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpen(i);
+            }}
           >
             <img src={post.src} alt={post.alt} loading="lazy" />
             {post.carousel && (
@@ -211,16 +238,42 @@ function Footer() {
 
 export default function App() {
   const [tab, setTab] = useState("posts");
+  const [postIndex, setPostIndex] = useState(null);
+  const [story, setStory] = useState(null);
+
+  const closePost = () => setPostIndex(null);
+  const prevPost = () => setPostIndex((i) => (i > 0 ? i - 1 : i));
+  const nextPost = () => setPostIndex((i) => (i < posts.length - 1 ? i + 1 : i));
+
+  const closeStory = () => setStory(null);
+  const nextStory = () => {
+    setStory((s) => {
+      if (!s) return s;
+      if (s.slide < highlightMedia[s.highlight].length - 1) {
+        return { ...s, slide: s.slide + 1 };
+      }
+      return s.highlight < 3 ? { highlight: s.highlight + 1, slide: 0 } : null;
+    });
+  };
+  const prevStory = () => {
+    setStory((s) => {
+      if (!s) return s;
+      if (s.slide > 0) return { ...s, slide: s.slide - 1 };
+      return s.highlight > 1
+        ? { highlight: s.highlight - 1, slide: highlightMedia[s.highlight - 1].length - 1 }
+        : s;
+    });
+  };
 
   return (
     <>
       <TopNav />
       <main className="main">
         <div className="container">
-          <ProfileHeader />
+          <ProfileHeader onHighlight={(highlight) => setStory({ highlight, slide: 0 })} />
           <Tabs active={tab} onChange={setTab} />
           {tab === "posts" ? (
-            <PostGrid />
+            <PostGrid onOpen={setPostIndex} />
           ) : (
             <div className="empty-tab">
               {tab === "reels" ? "Reels" : "Photos of you"}
@@ -229,6 +282,29 @@ export default function App() {
         </div>
         <Footer />
       </main>
+
+      {postIndex !== null && (
+        <PostViewer
+          index={postIndex}
+          total={posts.length}
+          post={posts[postIndex]}
+          username={profile.username}
+          onClose={closePost}
+          onPrev={prevPost}
+          onNext={nextPost}
+        />
+      )}
+
+      {story && (
+        <StoryViewer
+          highlight={story.highlight}
+          slide={story.slide}
+          username={profile.username}
+          onClose={closeStory}
+          onNext={nextStory}
+          onPrev={prevStory}
+        />
+      )}
     </>
   );
 }

@@ -27,3 +27,15 @@ export const ChevronDownIcon = () => (
 <svg fill="currentColor" height="12" viewBox="0 0 24 24" width="12"><path d="M21 17.502a.997.997 0 0 1-.707-.293L12 8.913l-8.293 8.296a1 1 0 1 1-1.414-1.414l9-9.004a1.03 1.03 0 0 1 1.414 0l9 9.004A1 1 0 0 1 21 17.502Z"></path></svg>
 );
 
+
+export const ChevronLeftIcon = () => (
+<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24"><path d="M15.45 3.55a1.6 1.6 0 0 1 0 2.26L8.66 12l6.79 6.19a1.6 1.6 0 1 1-2.16 2.36l-8-7.29a1.6 1.6 0 0 1 0-2.52l8-7.19a1.6 1.6 0 0 1 2.16 0Z"></path></svg>
+);
+
+export const ChevronRightIcon = () => (
+<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24"><path d="M8.55 3.55a1.6 1.6 0 0 1 2.16 0l8 7.19a1.6 1.6 0 0 1 0 2.52l-8 7.29a1.6 1.6 0 0 1-2.16-2.36L15.34 12 8.55 5.81a1.6 1.6 0 0 1 0-2.26Z"></path></svg>
+);
+
+export const CloseIcon = () => (
+<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"></path></svg>
+);
