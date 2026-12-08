@@ -16,7 +16,7 @@ export const TaggedIcon = () => (
 );
 
 export const LinkIcon = () => (
-<svg fill="currentColor" height="12" viewBox="0 0 24 24" width="12"><path d="m9.726 5.123 1.228-1.228a6.47 6.47 0 0 1 9.15 9.152l-1.227 1.227m-4.603 4.603-1.228 1.228a6.47 6.47 0 0 1-9.15-9.152l1.227-1.227" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="8.471" x2="15.529" y1="15.529" y2="8.471"></line></svg>
+<svg fill="currentColor" height="12" viewBox="0 0 24 24" width="12"><path d="m9.726 5.123 1.228-1.228a6.47 6.47 0 0 1 9.15 9.152l-1.227 1.227m-4.603 4.603-1.228 1.228a6.47 6.47 0 0 1-9.15-9.152l1.227-1.227" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path><line fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="8.471" x2="15.529" y1="15.529" y2="8.471"></line></svg>
 );
 
 export const CarouselIcon = () => (
@@ -38,4 +38,44 @@ export const ChevronRightIcon = () => (
 
 export const CloseIcon = () => (
 <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"></path></svg>
+);
+
+export const MoreIcon = () => (
+<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24"><circle cx="6" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="18" cy="12" r="1.6"></circle></svg>
+);
+
+export const HeartIcon = () => (
+<svg fill="none" height="24" viewBox="0 0 24 24" width="24" stroke="currentColor" strokeWidth="1.8"><path d="M12 20.4s-7.6-4.6-9.1-9A5.16 5.16 0 0 1 12 7.2a5.16 5.16 0 0 1 9.1 4.2c-1.5 4.4-9.1 9-9.1 9Z" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+);
+
+export const CommentIcon = () => (
+<svg fill="none" height="24" viewBox="0 0 24 24" width="24" stroke="currentColor" strokeWidth="1.8"><path d="M20.7 12.2a8.7 8.7 0 1 1-3.2 6.8L21 21l-2-3.2a8.7 8.7 0 0 1 1.7-5.6Z" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+);
+
+export const ShareIcon = () => (
+<svg fill="none" height="24" viewBox="0 0 24 24" width="24" stroke="currentColor" strokeWidth="1.8"><path d="M22 3 2 10.5l8 3.5 3.5 8L22 3Z" strokeLinecap="round" strokeLinejoin="round"></path><path d="M10 14 22 3" strokeLinecap="round"></path></svg>
+);
+
+export const SaveIcon = () => (
+<svg fill="none" height="24" viewBox="0 0 24 24" width="24" stroke="currentColor" strokeWidth="1.8"><path d="M20 21 12 16.2 4 21V3h16v18Z" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+);
+
+export const PlayIcon = () => (
+<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24"><path d="M6 3.4c0-.9 1-1.4 1.7-.9l12.7 8.1c.7.4.7 1.5 0 1.9L7.7 20.6c-.7.5-1.7 0-1.7-.9V3.4Z"></path></svg>
+);
+
+export const PauseIcon = () => (
+<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24"><rect height="18" rx="1" width="4" x="5" y="3"></rect><rect height="18" rx="1" width="4" x="15" y="3"></rect></svg>
+);
+
+export const VolumeIcon = () => (
+<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24"><path d="M3 9v6h4l5 4V5L7 9H3Z"  strokeLinejoin="round"></path><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path><path d="M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"></path></svg>
+);
+
+export const MutedIcon = () => (
+<svg fill="none" height="24" viewBox="0 0 24 24" width="24" stroke="currentColor" strokeWidth="1.8"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor" strokeLinejoin="round"></path><path d="m16 9 5 6M21 9l-5 6" strokeLinecap="round"></path></svg>
+);
+
+export const MusicIcon = () => (
+<svg fill="currentColor" height="12" viewBox="0 0 24 24" width="12"><path d="M9 18.5a3 3 0 1 1-2-2.8V5.2l13-3v12.3a3 3 0 1 1-2-2.8V8L9 10v8.5Z"></path></svg>
 );

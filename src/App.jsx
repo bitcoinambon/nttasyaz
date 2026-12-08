@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import {
   InstagramLogo,
+  PlayIcon,
   PostsIcon,
   ReelsIcon,
   TaggedIcon,
@@ -8,8 +9,9 @@ import {
   CarouselIcon,
   ChevronDownIcon,
 } from "./icons.jsx";
-import { PostViewer, StoryViewer } from "./viewers.jsx";
+import { PostViewer, ReelsViewer, StoryViewer, formatCount } from "./viewers.jsx";
 import { highlightMedia } from "./highlightMedia.js";
+import { reels } from "./reels.js";
 
 const profile = {
   username: "nttasyaz",
@@ -215,6 +217,30 @@ function PostGrid({ onOpen }) {
   );
 }
 
+function ReelsGrid({ onOpen }) {
+  return (
+    <div className="reels-grid-wrap">
+      <div className="reels-grid">
+        {reels.map((reel, i) => (
+          <button
+            type="button"
+            className="reel-cell"
+            key={reel.code}
+            aria-label={`Putar reel: ${reel.caption || reel.date}`}
+            onClick={() => onOpen(i)}
+          >
+            <img src={reel.cover} alt="" loading="lazy" />
+            <span className="reel-cell-plays">
+              <PlayIcon />
+              {formatCount(reel.plays)}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Footer() {
   return (
     <footer className="footer">
@@ -239,11 +265,16 @@ function Footer() {
 export default function App() {
   const [tab, setTab] = useState("posts");
   const [postIndex, setPostIndex] = useState(null);
+  const [reelIndex, setReelIndex] = useState(null);
   const [story, setStory] = useState(null);
 
   const closePost = () => setPostIndex(null);
   const prevPost = () => setPostIndex((i) => (i > 0 ? i - 1 : i));
   const nextPost = () => setPostIndex((i) => (i < posts.length - 1 ? i + 1 : i));
+
+  const closeReel = () => setReelIndex(null);
+  const prevReel = () => setReelIndex((i) => (i > 0 ? i - 1 : i));
+  const nextReel = () => setReelIndex((i) => (i < reels.length - 1 ? i + 1 : i));
 
   const closeStory = () => setStory(null);
   const nextStory = () => {
@@ -272,13 +303,9 @@ export default function App() {
         <div className="container">
           <ProfileHeader onHighlight={(highlight) => setStory({ highlight, slide: 0 })} />
           <Tabs active={tab} onChange={setTab} />
-          {tab === "posts" ? (
-            <PostGrid onOpen={setPostIndex} />
-          ) : (
-            <div className="empty-tab">
-              {tab === "reels" ? "Reels" : "Photos of you"}
-            </div>
-          )}
+          {tab === "posts" && <PostGrid onOpen={setPostIndex} />}
+          {tab === "reels" && <ReelsGrid onOpen={setReelIndex} />}
+          {tab === "tagged" && <div className="empty-tab">Photos of you</div>}
         </div>
         <Footer />
       </main>
@@ -292,6 +319,17 @@ export default function App() {
           onClose={closePost}
           onPrev={prevPost}
           onNext={nextPost}
+        />
+      )}
+
+      {reelIndex !== null && (
+        <ReelsViewer
+          index={reelIndex}
+          reels={reels}
+          username={profile.username}
+          onClose={closeReel}
+          onPrev={prevReel}
+          onNext={nextReel}
         />
       )}
 
